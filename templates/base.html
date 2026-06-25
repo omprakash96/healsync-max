@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealSync Web OS</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans flex h-screen overflow-hidden">
+
+    <div class="w-64 bg-gray-800 border-r border-gray-700 flex flex-col justify-between">
+        <div class="p-5">
+            <h1 class="text-2xl font-bold text-blue-500 tracking-wide">🏥 HealSync</h1>
+            <nav class="mt-8 space-y-2">
+                <a href="/" class="block px-4 py-2.5 rounded-lg bg-blue-600 font-medium text-white hover:bg-blue-700 transition">📊 Dashboard</a>
+                <a href="/add-patient/" class="block px-4 py-2.5 rounded-lg text-gray-400 hover:bg-gray-700 hover:text-white transition">➕ Add Patient</a>
+            </nav>
+        </div>
+        <div class="p-5 border-t border-gray-700 text-sm text-gray-500">
+            v1.0.0 © 2026
+        </div>
+    </div>
+
+    <div class="flex-1 flex flex-col overflow-y-auto">
+        <header class="bg-gray-800 h-16 border-b border-gray-700 flex items-center justify-between px-8">
+            <h2 class="text-xl font-semibold">Hospital Control Panel</h2>
+            <div class="flex items-center space-x-4">
+                <span class="text-sm bg-green-500/20 text-green-400 px-3 py-1 rounded-full font-medium">Live Server</span>
+                <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center font-bold">A</div>
+            </div>
+        </header>
+
+        <main class="p-8">
+            {% block content %} {% endblock %}
+        </main>
+    </div>
+
+</body>
+</html>

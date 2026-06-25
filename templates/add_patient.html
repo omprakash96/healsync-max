@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="max-w-xl bg-gray-800 border border-gray-700 rounded-xl p-6 shadow-md">
+    <h3 class="text-xl font-bold mb-6 text-blue-400">Patient Registration Form</h3>
+    
+    <form method="POST" class="space-y-4">
+        {% csrf_token %}
+        <div>
+            <label class="block text-sm font-medium text-gray-400 mb-1">Full Name</label>
+            <input type="text" name="name" required class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 text-white">
+        </div>
+        
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-400 mb-1">Age</label>
+                <input type="number" name="age" required class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 text-white">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-400 mb-1">Gender</label>
+                <select name="gender" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 text-white">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-400 mb-1">Disease / Reason of Admission</label>
+            <input type="text" name="disease" required class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 text-white" placeholder="e.g. Dengue, Fracture">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-400 mb-1">Assign Doctor</label>
+            <input type="text" name="doctor" required class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 text-white" placeholder="Dr. Sharma">
+        </div>
+
+        <div class="pt-4 flex space-x-3">
+            <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg transition">Register & Admit</button>
+            <a href="/" class="px-4 py-2.5 bg-gray-700 text-gray-300 rounded-lg hover:bg-gray-600 transition text-center">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

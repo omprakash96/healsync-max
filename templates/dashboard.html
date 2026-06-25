@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-sm">
+        <p class="text-gray-400 text-sm uppercase tracking-wider">Total Admitted Patients</p>
+        <h3 class="text-3xl font-bold mt-2 text-blue-400">{{ total_patients }}</h3>
+    </div>
+    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-sm">
+        <p class="text-gray-400 text-sm uppercase tracking-wider">Doctors On Duty</p>
+        <h3 class="text-3xl font-bold mt-2 text-emerald-400">{{ active_doctors }}</h3>
+    </div>
+    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-sm">
+        <p class="text-gray-400 text-sm uppercase tracking-wider">Available Rooms</p>
+        <h3 class="text-3xl font-bold mt-2 text-amber-400">14</h3>
+    </div>
+</div>
+
+<div class="bg-gray-800 rounded-xl border border-gray-700 overflow-hidden">
+    <div class="p-5 border-b border-gray-700 flex justify-between items-center">
+        <h3 class="text-lg font-semibold">Currently Admitted Patients</h3>
+        <a href="/add-patient/" class="bg-blue-600 text-sm font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition">Add New Patient</a>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm text-gray-400">
+            <thead class="bg-gray-700/50 text-gray-300 uppercase text-xs">
+                <tr>
+                    <th class="p-4">Name</th>
+                    <th class="p-4">Age/Gender</th>
+                    <th class="p-4">Disease/Symptom</th>
+                    <th class="p-4">Assigned Doctor</th>
+                    <th class="p-4">Date Admitted</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-700">
+                {% for patient in patients %}
+                <tr class="hover:bg-gray-700/30 transition">
+                    <td class="p-4 font-medium text-white">{{ patient.name }}</td>
+                    <td class="p-4">{{ patient.age }} yrs / {{ patient.gender }}</td>
+                    <td class="p-4"><span class="bg-red-500/10 text-red-400 px-2 py-1 rounded text-xs">{{ patient.disease }}</span></td>
+                    <td class="p-4 text-gray-300">Dr. {{ patient.doctor_assigned }}</td>
+                    <td class="p-4 text-xs">{{ patient.date_admitted }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="p-8 text-center text-gray-500">No patients admitted yet. Click 'Add New Patient' to begin.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
